@@ -1,0 +1,12 @@
+"""Admin configuration for tasks app."""
+from django.contrib import admin
+from .models import Task
+
+
+@admin.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+    list_display = ['title', 'status', 'priority', 'project', 'assigned_to', 'deadline', 'created_at']
+    list_filter = ['status', 'priority', 'project']
+    search_fields = ['title', 'description']
+    readonly_fields = ['created_at', 'updated_at']
+    raw_id_fields = ['assigned_to', 'created_by', 'project']
